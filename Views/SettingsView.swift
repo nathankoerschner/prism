@@ -9,48 +9,80 @@ struct SettingsView: View {
     @State private var apiKey: String = ""
     @State private var statusMessage: String?
 
+    private var foundationModelsSupport: FoundationModelsSupport {
+        FoundationModelsAvailability.current()
+    }
+
+    private var shouldShowCloudSection: Bool {
+        settings.backend != .foundationModels || settings.cloudFallbackEnabled
+    }
+
     var body: some View {
         NavigationStack {
             Form {
-                Section("API") {
-                    SecureField("API Key", text: $apiKey)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                Section("AI") {
+                    Picker("Backend", selection: $settings.backend) {
+                        Text(LLMBackend.foundationModels.displayName).tag(LLMBackend.foundationModels)
+                        Text(LLMBackend.auto.displayName).tag(LLMBackend.auto)
+                        Text(LLMBackend.remote.displayName).tag(LLMBackend.remote)
+                    }
 
-                    TextField("Model (e.g. anthropic/claude-opus-4.1)", text: $settings.model)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                    LabeledContent("Foundation Models") {
+                        Text(foundationModelsSupport.statusText)
+                            .foregroundStyle(foundationModelsSupport.isAvailable ? Color.secondary : Color.orange)
+                            .multilineTextAlignment(.trailing)
+                    }
 
-                    if !settings.availableModels.isEmpty {
-                        Menu("Use suggested model") {
-                            ForEach(settings.availableModels, id: \.self) { model in
-                                Button(model) {
-                                    settings.model = model
+                    if settings.backend == .auto {
+                        Toggle("Cloud fallback", isOn: $settings.cloudFallbackEnabled)
+                    }
+
+                    Text("On-device AI keeps note reflections private and can work offline when Apple Intelligence is available.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                if shouldShowCloudSection {
+                    Section("Cloud") {
+                        SecureField("API Key", text: $apiKey)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+
+                        TextField("Model (e.g. gpt-4o)", text: $settings.model)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+
+                        if !settings.availableModels.isEmpty {
+                            Menu("Use suggested model") {
+                                ForEach(settings.availableModels, id: \.self) { model in
+                                    Button(model) {
+                                        settings.model = model
+                                    }
                                 }
                             }
                         }
-                    }
 
-                    TextField("Base URL", text: $settings.baseURLString)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                        TextField("Base URL", text: $settings.baseURLString)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
 
-                    Button("Save Key") {
-                        do {
-                            try keychainService.saveAPIKey(apiKey)
-                            statusMessage = "API key saved."
-                        } catch {
-                            statusMessage = error.localizedDescription
+                        Button("Save Key") {
+                            do {
+                                try keychainService.saveAPIKey(apiKey)
+                                statusMessage = "API key saved."
+                            } catch {
+                                statusMessage = error.localizedDescription
+                            }
                         }
-                    }
 
-                    Button("Delete Key", role: .destructive) {
-                        do {
-                            try keychainService.deleteAPIKey()
-                            apiKey = ""
-                            statusMessage = "API key removed."
-                        } catch {
-                            statusMessage = error.localizedDescription
+                        Button("Delete Key", role: .destructive) {
+                            do {
+                                try keychainService.deleteAPIKey()
+                                apiKey = ""
+                                statusMessage = "API key removed."
+                            } catch {
+                                statusMessage = error.localizedDescription
+                            }
                         }
                     }
                 }

@@ -24,6 +24,14 @@
 		993B0D98AC91CDFAF581A4E8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 08DB4F539D1244AD10D93275 /* Foundation.framework */; };
 		A40B81673E292A02C61764D7 /* DrawingRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CB7B4FAA89EEE8BCB9923E /* DrawingRenderer.swift */; };
 		A54B3E570D78CD1365E12DC6 /* ConversationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D3F90CE5AD0A09734B010D4 /* ConversationViewModel.swift */; };
+		AA0000000000000000000001 /* LLMBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* LLMBackend.swift */; };
+		AA0000000000000000000002 /* FoundationModelsAvailability.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000012 /* FoundationModelsAvailability.swift */; };
+		AA0000000000000000000003 /* PromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* PromptBuilder.swift */; };
+		AA0000000000000000000004 /* LLMProviderFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000014 /* LLMProviderFactory.swift */; };
+		AA0000000000000000000005 /* FoundationModelsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* FoundationModelsProvider.swift */; };
+		AA0000000000000000000006 /* LLMProviderFactoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000016 /* LLMProviderFactoryTests.swift */; };
+		AA0000000000000000000007 /* FoundationModelsAvailabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* FoundationModelsAvailabilityTests.swift */; };
+		AA0000000000000000000008 /* ConversationViewModelBackendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* ConversationViewModelBackendTests.swift */; };
 		CCB83AF15871E04C8D32DE29 /* AssistantTurnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F92206C7A256867916984EA1 /* AssistantTurnView.swift */; };
 		D8CEA003CD691175EA3E8CD7 /* LLMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2099FAF64278535557AD382 /* LLMService.swift */; };
 		D94CF5FC7F725BEDFC9B348A /* OCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A275D7BE404A5DF15D02A6A /* OCRService.swift */; };
@@ -69,6 +77,14 @@
 		98F4EDB8DE8E0FF7148D3385 /* Prism.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Prism.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6044A435A33CA707810EB0A /* KeychainService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeychainService.swift; path = Services/KeychainService.swift; sourceTree = "<group>"; };
 		A8715CBEA35B39608527C835 /* Turn.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Turn.swift; path = Models/Turn.swift; sourceTree = "<group>"; };
+		AA0000000000000000000011 /* LLMBackend.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMBackend.swift; path = Services/LLMBackend.swift; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* FoundationModelsAvailability.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FoundationModelsAvailability.swift; path = Services/FoundationModelsAvailability.swift; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* PromptBuilder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PromptBuilder.swift; path = Services/PromptBuilder.swift; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* LLMProviderFactory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMProviderFactory.swift; path = Services/LLMProviderFactory.swift; sourceTree = "<group>"; };
+		AA0000000000000000000015 /* FoundationModelsProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FoundationModelsProvider.swift; path = Services/FoundationModelsProvider.swift; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* LLMProviderFactoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMProviderFactoryTests.swift; path = Tests/LLMProviderFactoryTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* FoundationModelsAvailabilityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FoundationModelsAvailabilityTests.swift; path = Tests/FoundationModelsAvailabilityTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000018 /* ConversationViewModelBackendTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConversationViewModelBackendTests.swift; path = Tests/ConversationViewModelBackendTests.swift; sourceTree = "<group>"; };
 		AF0C00A86EAD0136F9F7B585 /* PrismApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PrismApp.swift; path = App/PrismApp.swift; sourceTree = "<group>"; };
 		BAB9D609E314FA4FED7E46FE /* ConversationStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConversationStorage.swift; path = Services/ConversationStorage.swift; sourceTree = "<group>"; };
 		D2099FAF64278535557AD382 /* LLMService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LLMService.swift; path = Services/LLMService.swift; sourceTree = "<group>"; };
@@ -182,9 +198,12 @@
 			children = (
 				718264003D60B06604D2D0B1 /* ConversationPersistenceTests.swift */,
 				395EFB745C94575FE0B0B255 /* ConversationTests.swift */,
+				AA0000000000000000000018 /* ConversationViewModelBackendTests.swift */,
+				AA0000000000000000000017 /* FoundationModelsAvailabilityTests.swift */,
+				A1B2C3D4E5F60718293A4B46 /* HandwritingGlyphStoreTests.swift */,
+				AA0000000000000000000016 /* LLMProviderFactoryTests.swift */,
 				05DE254472013D3D7E3D9FF0 /* LLMServiceTests.swift */,
 				F96727988D6DF53CE0CD732A /* OCRServiceTests.swift */,
-				A1B2C3D4E5F60718293A4B46 /* HandwritingGlyphStoreTests.swift */,
 			);
 			name = Tests;
 			sourceTree = "<group>";
@@ -196,12 +215,17 @@
 				A1B2C3D4E5F60718293A4B41 /* CGPath+Length.swift */,
 				BAB9D609E314FA4FED7E46FE /* ConversationStorage.swift */,
 				71CB7B4FAA89EEE8BCB9923E /* DrawingRenderer.swift */,
+				AA0000000000000000000012 /* FoundationModelsAvailability.swift */,
+				AA0000000000000000000015 /* FoundationModelsProvider.swift */,
 				A1B2C3D4E5F60718293A4B42 /* HandwritingGlyphStore.swift */,
 				A1B2C3D4E5F60718293A4B43 /* HandwritingLayoutEngine.swift */,
 				A6044A435A33CA707810EB0A /* KeychainService.swift */,
+				AA0000000000000000000011 /* LLMBackend.swift */,
 				D3C3F814CDC7954EBFB571CD /* LLMProvider.swift */,
+				AA0000000000000000000014 /* LLMProviderFactory.swift */,
 				D2099FAF64278535557AD382 /* LLMService.swift */,
 				6A275D7BE404A5DF15D02A6A /* OCRService.swift */,
+				AA0000000000000000000013 /* PromptBuilder.swift */,
 				A1B2C3D4E5F60718293A4B40 /* SVGPathParser.swift */,
 			);
 			name = Services;
@@ -315,8 +339,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				4A92ACD3389C639CF4EEEBD6 /* ConversationPersistenceTests.swift in Sources */,
-				A1B2C3D4E5F60718293A4B56 /* HandwritingGlyphStoreTests.swift in Sources */,
 				347DEC0C12B5C4261D4B8854 /* ConversationTests.swift in Sources */,
+				AA0000000000000000000008 /* ConversationViewModelBackendTests.swift in Sources */,
+				AA0000000000000000000007 /* FoundationModelsAvailabilityTests.swift in Sources */,
+				A1B2C3D4E5F60718293A4B56 /* HandwritingGlyphStoreTests.swift in Sources */,
+				AA0000000000000000000006 /* LLMProviderFactoryTests.swift in Sources */,
 				517ACE55E1780E32557C58E3 /* LLMServiceTests.swift in Sources */,
 				657785B0A5755F977E350F5C /* OCRServiceTests.swift in Sources */,
 			);
@@ -332,13 +359,18 @@
 				76ACB54964EF1F05DCD051B5 /* AppSettings.swift in Sources */,
 				469DA9E1A0F30A288545F8C6 /* ConversationStorage.swift in Sources */,
 				A40B81673E292A02C61764D7 /* DrawingRenderer.swift in Sources */,
+				AA0000000000000000000002 /* FoundationModelsAvailability.swift in Sources */,
+				AA0000000000000000000005 /* FoundationModelsProvider.swift in Sources */,
 				A1B2C3D4E5F60718293A4B51 /* CGPath+Length.swift in Sources */,
 				A1B2C3D4E5F60718293A4B52 /* HandwritingGlyphStore.swift in Sources */,
 				A1B2C3D4E5F60718293A4B53 /* HandwritingLayoutEngine.swift in Sources */,
 				F9D490B4CD7C8C1B85A89698 /* KeychainService.swift in Sources */,
+				AA0000000000000000000001 /* LLMBackend.swift in Sources */,
 				1849ED24BAFD13FEC6D016E8 /* LLMProvider.swift in Sources */,
+				AA0000000000000000000004 /* LLMProviderFactory.swift in Sources */,
 				D8CEA003CD691175EA3E8CD7 /* LLMService.swift in Sources */,
 				D94CF5FC7F725BEDFC9B348A /* OCRService.swift in Sources */,
+				AA0000000000000000000003 /* PromptBuilder.swift in Sources */,
 				A1B2C3D4E5F60718293A4B50 /* SVGPathParser.swift in Sources */,
 				CCB83AF15871E04C8D32DE29 /* AssistantTurnView.swift in Sources */,
 				A1B2C3D4E5F60718293A4B54 /* HandwritingTextView.swift in Sources */,
@@ -491,7 +523,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prism.app;
@@ -509,7 +541,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.prism.app.tests;
 				SDKROOT = iphoneos;
@@ -527,7 +559,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.prism.app.tests;
 				SDKROOT = iphoneos;
@@ -553,7 +585,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prism.app;

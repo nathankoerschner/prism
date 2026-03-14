@@ -2,6 +2,14 @@ import Foundation
 
 @MainActor
 final class AppSettings: ObservableObject {
+    @Published var backend: LLMBackend {
+        didSet { defaults.set(backend.rawValue, forKey: Keys.backend) }
+    }
+
+    @Published var cloudFallbackEnabled: Bool {
+        didSet { defaults.set(cloudFallbackEnabled, forKey: Keys.cloudFallbackEnabled) }
+    }
+
     @Published var model: String {
         didSet { defaults.set(model, forKey: Keys.model) }
     }
@@ -44,6 +52,8 @@ final class AppSettings: ObservableObject {
     private let defaults: UserDefaults
 
     private enum Keys {
+        static let backend = "settings.backend"
+        static let cloudFallbackEnabled = "settings.cloudFallbackEnabled"
         static let model = "settings.model"
         static let baseURL = "settings.baseURL"
         static let debugModeEnabled = "settings.debugModeEnabled"
@@ -57,6 +67,8 @@ final class AppSettings: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        self.backend = LLMBackend(rawValue: defaults.string(forKey: Keys.backend) ?? "auto") ?? .auto
+        self.cloudFallbackEnabled = defaults.object(forKey: Keys.cloudFallbackEnabled) as? Bool ?? true
         self.model = defaults.string(forKey: Keys.model) ?? "gpt-4o"
         self.baseURLString = defaults.string(forKey: Keys.baseURL) ?? "https://api.openai.com"
         self.debugModeEnabled = defaults.bool(forKey: Keys.debugModeEnabled)

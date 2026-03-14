@@ -98,6 +98,7 @@ final class ConversationTests: XCTestCase {
         defaults.removePersistentDomain(forName: #function)
         let settings = AppSettings(defaults: defaults)
         settings.debugModeEnabled = false
+        settings.backend = .remote
 
         let sut = ConversationViewModel(
             conversation: Conversation(),

@@ -3,13 +3,13 @@ require 'xcodeproj'
 project_path = 'Prism.xcodeproj'
 project = Xcodeproj::Project.new(project_path)
 
-app_target = project.new_target(:application, 'Prism', :ios, '17.0')
-test_target = project.new_target(:unit_test_bundle, 'PrismTests', :ios, '17.0')
+app_target = project.new_target(:application, 'Prism', :ios, '26.0')
+test_target = project.new_target(:unit_test_bundle, 'PrismTests', :ios, '26.0')
 
 app_target.build_configurations.each do |config|
   config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.prism.app'
   config.build_settings['SWIFT_VERSION'] = '5.9'
-  config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
+  config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '26.0'
   config.build_settings['TARGETED_DEVICE_FAMILY'] = '2'
   config.build_settings['GENERATE_INFOPLIST_FILE'] = 'YES'
   config.build_settings['INFOPLIST_KEY_UIApplicationSceneManifest_Generation'] = 'YES'
@@ -24,7 +24,7 @@ end
 test_target.build_configurations.each do |config|
   config.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.prism.app.tests'
   config.build_settings['SWIFT_VERSION'] = '5.9'
-  config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '17.0'
+  config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '26.0'
   config.build_settings['TARGETED_DEVICE_FAMILY'] = '2'
   config.build_settings['GENERATE_INFOPLIST_FILE'] = 'YES'
   config.build_settings['CODE_SIGN_STYLE'] = 'Automatic'
