@@ -34,6 +34,7 @@ struct ConversationView: View {
                                     storedOCRText: text,
                                     storedCanvasSize: canvasSize,
                                     showsDebugInfo: settings.debugModeEnabled,
+                                    showsBoundingBox: settings.showTurnBoxes,
                                     isActive: false
                                 )
                             case let .assistant(_, text, isStreaming, error):
@@ -42,9 +43,10 @@ struct ConversationView: View {
                                     isStreaming: isStreaming,
                                     errorMessage: error,
                                     pointsPerSecond: settings.handwritingPointsPerSecond,
-                                    wordDelay: settings.handwritingWordDelay,
+                                    characterDelay: settings.handwritingCharacterDelay,
                                     letterSpacing: settings.handwritingLetterSpacing,
                                     spaceWidth: settings.handwritingSpaceWidth,
+                                    showsBoundingBox: settings.showTurnBoxes,
                                     onRetry: {
                                         Task { await viewModel.confirmSend() }
                                     }
@@ -55,6 +57,7 @@ struct ConversationView: View {
                         UserTurnView(
                             activeDrawing: $viewModel.activeDrawing,
                             isFocused: $viewModel.isCanvasFocused,
+                            showsBoundingBox: settings.showTurnBoxes,
                             isActive: true,
                             canvasResetKey: viewModel.activeCanvasRevision,
                             onClear: viewModel.clearActiveDrawing,
@@ -147,14 +150,6 @@ struct ConversationView: View {
             }
             .onChange(of: viewModel.showOCRReview) { _, isPresented in
                 viewModel.setInputFocus(forModalPresentation: isPresented)
-            }
-            .overlay {
-                if viewModel.isOCRLoading {
-                    ProgressView("Recognizing handwriting…")
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                }
             }
         }
     }

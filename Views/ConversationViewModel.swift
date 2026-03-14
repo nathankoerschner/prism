@@ -123,7 +123,7 @@ final class ConversationViewModel: ObservableObject {
             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
 
             let messages = conversation.llmMessages(systemPrompt: Self.reflectionSystemPrompt)
-            for try await chunk in llmService.streamResponse(messages: messages) {
+            for try await chunk in llmService.streamResponseByWord(messages: messages) {
                 conversation.appendToLastAssistantTurn(chunk: chunk)
             }
             conversation.finalizeLastAssistantTurn()

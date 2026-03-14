@@ -4,6 +4,24 @@ import XCTest
 @testable import Prism
 
 final class LLMServiceTests: XCTestCase {
+    func testCompletedWordPrefixReturnsEmptyWithoutBoundary() {
+        var text = "Hello"
+
+        let completed = LLMService.completedWordPrefix(from: &text)
+
+        XCTAssertEqual(completed, "")
+        XCTAssertEqual(text, "Hello")
+    }
+
+    func testCompletedWordPrefixEmitsCompletedWordsAndKeepsPartialTail() {
+        var text = "Hello world ag"
+
+        let completed = LLMService.completedWordPrefix(from: &text)
+
+        XCTAssertEqual(completed, "Hello world ")
+        XCTAssertEqual(text, "ag")
+    }
+
     func testParseSSELineParsesContentDelta() {
         let line = "data: {\"choices\":[{\"delta\":{\"content\":\"Hello\"}}]}"
 
@@ -60,6 +78,43 @@ final class LLMServiceTests: XCTestCase {
 
         let reloaded = AppSettings(defaults: defaults)
         XCTAssertEqual(reloaded.model, model)
+    }
+
+    func testStreamResponseByWordYieldsCompletedWordsAndFinalTail() async throws {
+        let provider = MockStreamingProvider(chunks: ["Hel", "lo wor", "ld ", "again"])
+        let sut = LLMService(provider: provider)
+
+        var received: [String] = []
+        for try await chunk in sut.streamResponseByWord(messages: []) {
+            received.append(chunk)
+        }
+
+        XCTAssertEqual(received, ["Hello ", "world ", "again"])
+    }
+
+    func testStreamResponseByWordPreservesNewlineBoundaries() async throws {
+        let provider = MockStreamingProvider(chunks: ["Line 1\nLi", "ne 2\n"])
+        let sut = LLMService(provider: provider)
+
+        var received: [String] = []
+        for try await chunk in sut.streamResponseByWord(messages: []) {
+            received.append(chunk)
+        }
+
+        XCTAssertEqual(received, ["Line 1\n", "Line 2\n"])
+    }
+}
+
+private struct MockStreamingProvider: LLMProvider {
+    let chunks: [String]
+
+    func streamResponse(messages: [ChatMessage]) -> AsyncThrowingStream<String, Error> {
+        AsyncThrowingStream { continuation in
+            for chunk in chunks {
+                continuation.yield(chunk)
+            }
+            continuation.finish()
+        }
     }
 }
 

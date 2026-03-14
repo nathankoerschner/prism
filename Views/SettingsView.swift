@@ -56,6 +56,8 @@ struct SettingsView: View {
                 }
 
                 Section("Handwriting") {
+                    Toggle("Show conversation boxes", isOn: $settings.showTurnBoxes)
+
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Path draw speed")
@@ -63,17 +65,17 @@ struct SettingsView: View {
                             Text("\(Int(settings.handwritingPointsPerSecond)) px/s")
                                 .foregroundStyle(.secondary)
                         }
-                        Slider(value: $settings.handwritingPointsPerSecond, in: 40...320, step: 10)
+                        Slider(value: $settings.handwritingPointsPerSecond, in: 40...1000, step: 10)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Delay between words")
+                            Text("Delay between characters")
                             Spacer()
-                            Text(String(format: "%.2f s", settings.handwritingWordDelay))
+                            Text(String(format: "%.2f s", settings.handwritingCharacterDelay))
                                 .foregroundStyle(.secondary)
                         }
-                        Slider(value: $settings.handwritingWordDelay, in: 0...1.2, step: 0.02)
+                        Slider(value: $settings.handwritingCharacterDelay, in: 0...1.2, step: 0.02)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
@@ -83,7 +85,7 @@ struct SettingsView: View {
                             Text(String(format: "%.1f pt", settings.handwritingLetterSpacing))
                                 .foregroundStyle(.secondary)
                         }
-                        Slider(value: $settings.handwritingLetterSpacing, in: 0...20, step: 0.5)
+                        Slider(value: $settings.handwritingLetterSpacing, in: -20...20, step: 0.5)
                     }
 
                     VStack(alignment: .leading, spacing: 8) {

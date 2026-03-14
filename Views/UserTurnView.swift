@@ -10,6 +10,7 @@ struct UserTurnView: View {
     @Binding var isFocused: Bool
 
     let showsDebugInfo: Bool
+    let showsBoundingBox: Bool
     let isActive: Bool
     let canvasResetKey: Int
     let onClear: () -> Void
@@ -22,6 +23,7 @@ struct UserTurnView: View {
         activeDrawing: Binding<PKDrawing> = .constant(PKDrawing()),
         isFocused: Binding<Bool> = .constant(false),
         showsDebugInfo: Bool = true,
+        showsBoundingBox: Bool = true,
         isActive: Bool,
         canvasResetKey: Int = 0,
         onClear: @escaping () -> Void = {},
@@ -33,6 +35,7 @@ struct UserTurnView: View {
         _activeDrawing = activeDrawing
         _isFocused = isFocused
         self.showsDebugInfo = showsDebugInfo
+        self.showsBoundingBox = showsBoundingBox
         self.isActive = isActive
         self.canvasResetKey = canvasResetKey
         self.onClear = onClear
@@ -61,13 +64,17 @@ struct UserTurnView: View {
         return drawing.bounds.insetBy(dx: -8, dy: -8)
     }
 
+    private var canvasBackgroundColor: Color {
+        showsBoundingBox ? Color(.secondarySystemBackground) : .black
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if isActive {
                 CanvasView(drawing: $activeDrawing, isFocused: $isFocused)
                     .id(canvasResetKey)
                     .frame(height: max(300, min(700, activeDrawing.bounds.height + 120)))
-                    .background(Color(.secondarySystemBackground))
+                    .background(canvasBackgroundColor)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
 
                 HStack {
@@ -87,7 +94,7 @@ struct UserTurnView: View {
                         .scaledToFit()
                         .frame(width: previewSize.width, height: previewSize.height, alignment: .leading)
                         .padding(8)
-                        .background(Color(.secondarySystemBackground))
+                        .background(canvasBackgroundColor)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 

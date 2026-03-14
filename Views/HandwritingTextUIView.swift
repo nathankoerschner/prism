@@ -7,13 +7,13 @@ final class HandwritingTextUIView: UIView {
         static let defaultPointsPerSecond: CGFloat = 140
         static let minimumStrokeDuration: CFTimeInterval = 0.08
         static let maximumStrokeDuration: CFTimeInterval = 0.75
-        static let defaultWordDelay: CFTimeInterval = 0.22
+        static let defaultCharacterDelay: CFTimeInterval = 0.22
     }
 
     private let glyphStore: HandwritingGlyphStore
     private var layoutEngine = HandwritingLayoutEngine()
     private var pointsPerSecond: CGFloat = Constants.defaultPointsPerSecond
-    private var wordDelay: CFTimeInterval = Constants.defaultWordDelay
+    private var characterDelay: CFTimeInterval = Constants.defaultCharacterDelay
 
     private var renderedText = ""
     private var lastWidth: CGFloat = 0
@@ -77,7 +77,7 @@ final class HandwritingTextUIView: UIView {
         color: UIColor,
         width: CGFloat,
         pointsPerSecond: CGFloat,
-        wordDelay: CFTimeInterval,
+        characterDelay: CFTimeInterval,
         letterSpacing: CGFloat,
         spaceWidth: CGFloat
     ) {
@@ -86,12 +86,12 @@ final class HandwritingTextUIView: UIView {
         self.textColor = color
 
         let settingsChanged = self.pointsPerSecond != pointsPerSecond
-            || self.wordDelay != wordDelay
+            || self.characterDelay != characterDelay
             || layoutEngine.letterSpacing != letterSpacing
             || layoutEngine.spaceWidth != spaceWidth
 
         self.pointsPerSecond = pointsPerSecond
-        self.wordDelay = wordDelay
+        self.characterDelay = characterDelay
         layoutEngine.letterSpacing = letterSpacing
         layoutEngine.spaceWidth = spaceWidth
 
@@ -167,11 +167,9 @@ final class HandwritingTextUIView: UIView {
             case .glyph(let glyph):
                 appendGlyph(glyph, item: item, animate: shouldAnimate)
             case .fallback(let character):
-                appendFallback(character: character, frame: item.frame)
+                appendFallback(character: character, frame: item.frame, animate: shouldAnimate)
             case .space:
-                if shouldAnimate {
-                    scheduledAnimationTime += wordDelay
-                }
+                appendCharacterDelayIfNeeded(animate: shouldAnimate)
             }
         }
     }
@@ -194,13 +192,14 @@ final class HandwritingTextUIView: UIView {
             guard animate else { continue }
 
             let duration = strokeDuration(for: transformedPath.estimatedLength)
+            shapeLayer.actions = ["strokeEnd": NSNull()]
             shapeLayer.strokeEnd = 0
 
             let animation = CABasicAnimation(keyPath: "strokeEnd")
             animation.fromValue = 0
             animation.toValue = 1
             animation.duration = duration
-            animation.beginTime = glyphEndTime
+            animation.beginTime = layer.convertTime(glyphEndTime, from: nil)
             animation.fillMode = .both
             animation.isRemovedOnCompletion = false
             shapeLayer.add(animation, forKey: "strokeEnd")
@@ -212,9 +211,11 @@ final class HandwritingTextUIView: UIView {
         if animate {
             scheduledAnimationTime = glyphEndTime
         }
+
+        appendCharacterDelayIfNeeded(animate: animate)
     }
 
-    private func appendFallback(character: Character, frame: CGRect) {
+    private func appendFallback(character: Character, frame: CGRect, animate: Bool) {
         let textLayer = CATextLayer()
         textLayer.contentsScale = UIScreen.main.scale
         textLayer.string = String(character)
@@ -225,6 +226,13 @@ final class HandwritingTextUIView: UIView {
         textLayer.alignmentMode = .left
         textLayer.isWrapped = false
         layer.addSublayer(textLayer)
+
+        appendCharacterDelayIfNeeded(animate: animate)
+    }
+
+    private func appendCharacterDelayIfNeeded(animate: Bool) {
+        guard animate else { return }
+        scheduledAnimationTime += characterDelay
     }
 
     private func transformed(path: CGPath, for glyph: HandwritingGlyph, item: HandwritingLayoutItem) -> CGPath {

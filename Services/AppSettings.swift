@@ -18,8 +18,8 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(handwritingPointsPerSecond, forKey: Keys.handwritingPointsPerSecond) }
     }
 
-    @Published var handwritingWordDelay: Double {
-        didSet { defaults.set(handwritingWordDelay, forKey: Keys.handwritingWordDelay) }
+    @Published var handwritingCharacterDelay: Double {
+        didSet { defaults.set(handwritingCharacterDelay, forKey: Keys.handwritingCharacterDelay) }
     }
 
     @Published var handwritingLetterSpacing: Double {
@@ -28,6 +28,10 @@ final class AppSettings: ObservableObject {
 
     @Published var handwritingSpaceWidth: Double {
         didSet { defaults.set(handwritingSpaceWidth, forKey: Keys.handwritingSpaceWidth) }
+    }
+
+    @Published var showTurnBoxes: Bool {
+        didSet { defaults.set(showTurnBoxes, forKey: Keys.showTurnBoxes) }
     }
 
     let availableModels = [
@@ -44,9 +48,11 @@ final class AppSettings: ObservableObject {
         static let baseURL = "settings.baseURL"
         static let debugModeEnabled = "settings.debugModeEnabled"
         static let handwritingPointsPerSecond = "settings.handwritingPointsPerSecond"
-        static let handwritingWordDelay = "settings.handwritingWordDelay"
+        static let handwritingCharacterDelay = "settings.handwritingCharacterDelay"
+        static let legacyHandwritingWordDelay = "settings.handwritingWordDelay"
         static let handwritingLetterSpacing = "settings.handwritingLetterSpacing"
         static let handwritingSpaceWidth = "settings.handwritingSpaceWidth"
+        static let showTurnBoxes = "settings.showTurnBoxes"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -58,14 +64,21 @@ final class AppSettings: ObservableObject {
         let storedPointsPerSecond = defaults.object(forKey: Keys.handwritingPointsPerSecond) as? Double
         self.handwritingPointsPerSecond = storedPointsPerSecond ?? 140
 
-        let storedWordDelay = defaults.object(forKey: Keys.handwritingWordDelay) as? Double
-        self.handwritingWordDelay = storedWordDelay ?? 0.22
+        let storedCharacterDelay = (defaults.object(forKey: Keys.handwritingCharacterDelay) as? Double)
+            ?? (defaults.object(forKey: Keys.legacyHandwritingWordDelay) as? Double)
+        self.handwritingCharacterDelay = storedCharacterDelay ?? 0.22
 
         let storedLetterSpacing = defaults.object(forKey: Keys.handwritingLetterSpacing) as? Double
         self.handwritingLetterSpacing = storedLetterSpacing ?? 6
 
         let storedSpaceWidth = defaults.object(forKey: Keys.handwritingSpaceWidth) as? Double
         self.handwritingSpaceWidth = storedSpaceWidth ?? 16
+
+        if defaults.object(forKey: Keys.showTurnBoxes) == nil {
+            self.showTurnBoxes = true
+        } else {
+            self.showTurnBoxes = defaults.bool(forKey: Keys.showTurnBoxes)
+        }
     }
 
     var baseURL: URL {

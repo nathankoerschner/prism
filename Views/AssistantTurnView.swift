@@ -5,10 +5,15 @@ struct AssistantTurnView: View {
     let isStreaming: Bool
     let errorMessage: String?
     let pointsPerSecond: CGFloat
-    let wordDelay: CFTimeInterval
+    let characterDelay: CFTimeInterval
     let letterSpacing: CGFloat
     let spaceWidth: CGFloat
+    let showsBoundingBox: Bool
     let onRetry: (() -> Void)?
+
+    private var backgroundColor: Color {
+        showsBoundingBox ? Color(.tertiarySystemBackground) : .black
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -20,29 +25,22 @@ struct AssistantTurnView: View {
                         .buttonStyle(.bordered)
                 }
             } else {
-                if text.isEmpty && isStreaming {
-                    Text("Thinking…")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
+                if !text.isEmpty {
                     HandwritingTextView(
                         text: text,
                         isStreaming: isStreaming,
                         pointsPerSecond: pointsPerSecond,
-                        wordDelay: wordDelay,
+                        characterDelay: characterDelay,
                         letterSpacing: letterSpacing,
                         spaceWidth: spaceWidth
                     )
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                if isStreaming {
-                    ProgressView()
-                        .controlSize(.small)
-                }
             }
         }
         .padding(12)
-        .background(Color(.tertiarySystemBackground))
+        .background(backgroundColor)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }

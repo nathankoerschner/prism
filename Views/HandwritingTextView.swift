@@ -4,7 +4,7 @@ struct HandwritingTextView: UIViewRepresentable {
     let text: String
     let isStreaming: Bool
     let pointsPerSecond: CGFloat
-    let wordDelay: CFTimeInterval
+    let characterDelay: CFTimeInterval
     let letterSpacing: CGFloat
     let spaceWidth: CGFloat
 
@@ -25,7 +25,7 @@ struct HandwritingTextView: UIViewRepresentable {
             color: color,
             width: width,
             pointsPerSecond: pointsPerSecond,
-            wordDelay: wordDelay,
+            characterDelay: characterDelay,
             letterSpacing: letterSpacing,
             spaceWidth: spaceWidth
         )

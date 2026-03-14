@@ -113,4 +113,46 @@ final class LLMService {
     func streamResponse(messages: [ChatMessage]) -> AsyncThrowingStream<String, Error> {
         provider.streamResponse(messages: messages)
     }
+
+    func streamResponseByWord(messages: [ChatMessage]) -> AsyncThrowingStream<String, Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    var pendingText = ""
+
+                    for try await chunk in provider.streamResponse(messages: messages) {
+                        pendingText += chunk
+
+                        let completedText = Self.completedWordPrefix(from: &pendingText)
+                        if !completedText.isEmpty {
+                            continuation.yield(completedText)
+                        }
+                    }
+
+                    if !pendingText.isEmpty {
+                        continuation.yield(pendingText)
+                    }
+
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+
+            continuation.onTermination = { _ in
+                task.cancel()
+            }
+        }
+    }
+
+    static func completedWordPrefix(from text: inout String) -> String {
+        guard let boundaryIndex = text.lastIndex(where: { $0.isWhitespace }) else {
+            return ""
+        }
+
+        let prefixEnd = text.index(after: boundaryIndex)
+        let completedText = String(text[..<prefixEnd])
+        text.removeSubrange(..<prefixEnd)
+        return completedText
+    }
 }
