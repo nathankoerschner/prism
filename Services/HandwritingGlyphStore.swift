@@ -19,7 +19,7 @@ final class HandwritingGlyphStore {
     private let lock = NSLock()
     private var cache: [Character: HandwritingGlyph?] = [:]
 
-    init(bundle: Bundle = .main, subdirectory: String = "HandwritingGlyphs") {
+    init(bundle: Bundle = .main, subdirectory: String = "font1") {
         self.bundle = bundle
         self.subdirectory = subdirectory
     }

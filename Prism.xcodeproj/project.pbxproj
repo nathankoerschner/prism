@@ -45,8 +45,8 @@
 		A1B2C3D4E5F60718293A4B54 /* HandwritingTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B44 /* HandwritingTextView.swift */; };
 		A1B2C3D4E5F60718293A4B55 /* HandwritingTextUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B45 /* HandwritingTextUIView.swift */; };
 		A1B2C3D4E5F60718293A4B56 /* HandwritingGlyphStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B46 /* HandwritingGlyphStoreTests.swift */; };
-		A1B2C3D4E5F60718293A4B57 /* HandwritingGlyphs in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B47 /* HandwritingGlyphs */; };
-		A1B2C3D4E5F60718293A4B58 /* HandwritingGlyphs in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B47 /* HandwritingGlyphs */; };
+		A1B2C3D4E5F60718293A4B57 /* font1 in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B47 /* font1 */; };
+		A1B2C3D4E5F60718293A4B58 /* font1 in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B47 /* font1 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,7 +98,7 @@
 		A1B2C3D4E5F60718293A4B44 /* HandwritingTextView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HandwritingTextView.swift; path = Views/HandwritingTextView.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B45 /* HandwritingTextUIView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HandwritingTextUIView.swift; path = Views/HandwritingTextUIView.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B46 /* HandwritingGlyphStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HandwritingGlyphStoreTests.swift; path = Tests/HandwritingGlyphStoreTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B47 /* HandwritingGlyphs */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/HandwritingGlyphs; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B47 /* font1 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/font1; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -148,7 +148,7 @@
 		0A0B0C0D0E0F101112131415 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				A1B2C3D4E5F60718293A4B47 /* HandwritingGlyphs */,
+				A1B2C3D4E5F60718293A4B47 /* font1 */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -319,7 +319,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F60718293A4B57 /* HandwritingGlyphs in Resources */,
+				A1B2C3D4E5F60718293A4B57 /* font1 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -327,7 +327,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F60718293A4B58 /* HandwritingGlyphs in Resources */,
+				A1B2C3D4E5F60718293A4B58 /* font1 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
